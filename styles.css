@@ -182,10 +182,27 @@ body {
   animation: imageFloat 3.4s ease-in-out infinite;
 }
 
+.stage-photo {
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 22px;
+  border: 3px solid rgba(241, 167, 161, 0.75);
+  box-shadow: 0 16px 36px rgba(111, 61, 63, 0.22);
+  filter: none;
+  background: var(--bg-secondary);
+}
+
 .celebration-figure .stage-image {
   width: clamp(200px, 45vw, 320px);
   height: clamp(200px, 45vw, 320px);
   animation: celebrationPulse 2s ease-in-out infinite;
+}
+
+.celebration-photo {
+  width: clamp(220px, 52vw, 360px);
+  height: clamp(280px, 62vw, 440px);
+  object-position: center 25%;
+  border-radius: 28px;
 }
 
 @keyframes celebrationPulse {
