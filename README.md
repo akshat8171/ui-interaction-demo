@@ -2,6 +2,10 @@
 
 A tiny, playful "do you hate me?" apology site that ends in love. Plain HTML/CSS/JS — no build step, no dependencies.
 
+**Live site:** https://akshat8171.github.io/for-sanskrati/
+
+**Repo:** https://github.com/akshat8171/for-sanskrati
+
 ## Open it locally
 
 Just double-click `index.html`, or serve it with any static server, e.g.:
