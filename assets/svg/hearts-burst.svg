@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <path id="heartUnit" d="M0,18 C-18,4 -30,-8 -30,-20 C-30,-32 -20,-40 -10,-40 C-4,-40 0,-36 0,-30 C0,-36 4,-40 10,-40 C20,-40 30,-32 30,-20 C30,-8 18,4 0,18 Z"/>
+  </defs>
+
+  <g opacity="0.9">
+    <use href="#heartUnit" transform="translate(330,200) scale(0.55) rotate(8)" fill="#ffc2a8" stroke="#6F3D3F" stroke-width="3"/>
+    <use href="#heartUnit" transform="translate(292,108) scale(0.8) rotate(-10)" fill="#ff8fab" stroke="#6F3D3F" stroke-width="3"/>
+    <use href="#heartUnit" transform="translate(200,70) scale(0.65) rotate(2)" fill="#ffb3c6" stroke="#6F3D3F" stroke-width="3"/>
+    <use href="#heartUnit" transform="translate(108,108) scale(0.9) rotate(12)" fill="#ff6b8a" stroke="#6F3D3F" stroke-width="3"/>
+    <use href="#heartUnit" transform="translate(70,200) scale(0.55) rotate(-6)" fill="#ffc2a8" stroke="#6F3D3F" stroke-width="3"/>
+    <use href="#heartUnit" transform="translate(108,292) scale(0.7) rotate(-14)" fill="#ff8fab" stroke="#6F3D3F" stroke-width="3"/>
+    <use href="#heartUnit" transform="translate(200,330) scale(0.6) rotate(4)" fill="#ffb3c6" stroke="#6F3D3F" stroke-width="3"/>
+    <use href="#heartUnit" transform="translate(292,292) scale(0.75) rotate(16)" fill="#ff6b8a" stroke="#6F3D3F" stroke-width="3"/>
+  </g>
+
+  <use href="#heartUnit" transform="translate(200,200) scale(1.7)" fill="#ff6b8a" stroke="#6F3D3F" stroke-width="3"/>
+  <ellipse cx="182" cy="168" rx="12" ry="7" fill="#fff5f7" opacity="0.75" transform="rotate(-30 182 168)"/>
+
+  <g fill="#fff5f7" opacity="0.9">
+    <circle cx="60" cy="90" r="5"/>
+    <circle cx="345" cy="95" r="6"/>
+    <circle cx="30" cy="250" r="4"/>
+    <circle cx="365" cy="260" r="5"/>
+    <circle cx="120" cy="45" r="4"/>
+    <circle cx="270" cy="45" r="5"/>
+    <circle cx="90" cy="355" r="4"/>
+    <circle cx="310" cy="350" r="5"/>
+  </g>
+</svg>
