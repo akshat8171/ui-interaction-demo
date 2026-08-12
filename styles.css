@@ -441,9 +441,10 @@ body {
     height: clamp(130px, 45vw, 190px);
   }
 
-  .celebration-figure .stage-image {
-    width: clamp(180px, 50vw, 260px);
-    height: clamp(180px, 50vw, 260px);
+  .celebration-figure .stage-image,
+  .celebration-photo {
+    width: clamp(180px, 58vw, 280px);
+    height: clamp(230px, 72vw, 360px);
   }
 }
 
