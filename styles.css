@@ -303,30 +303,40 @@ h1 {
 .sign[aria-pressed="true"] { color: white; }
 
 .field {
-  background: white;
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 20px rgba(58, 36, 32, 0.04);
-  padding: 0.85rem 0.95rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 0 1rem;
 }
 
-.field span { margin-bottom: 0.35rem; }
+.field span { margin: 0; }
 
 .field textarea {
+  display: block;
   width: 100%;
-  min-height: 96px;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  padding: 0.7rem 0 0.2rem;
+  min-height: 7.25rem;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.85rem 0.95rem;
   font: inherit;
   font-family: var(--serif);
   font-size: 1.08rem;
-  color: inherit;
+  line-height: 1.45;
+  color: var(--ink);
   resize: vertical;
-  background: transparent;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(58, 36, 32, 0.05);
 }
 
-.field textarea:focus { outline: none; }
+.field textarea:focus {
+  outline: 2px solid var(--burgundy);
+  outline-offset: 2px;
+}
 
 .seal-card { border-radius: 18px; padding: 1rem 1.05rem 1.15rem; }
 

@@ -415,6 +415,11 @@
       const area = document.createElement('textarea');
       area.maxLength = 400;
       area.placeholder = prompt.placeholder;
+      area.setAttribute('data-gramm', 'false');
+      area.setAttribute('data-gramm_editor', 'false');
+      area.setAttribute('data-enable-grammarly', 'false');
+      area.spellcheck = false;
+      area.autocomplete = 'off';
       area.value = state.letter[prompt.id] || '';
       area.required = prompt.required;
       area.addEventListener('input', () => {
