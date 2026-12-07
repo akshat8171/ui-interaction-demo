@@ -9,7 +9,7 @@
   const CONFIG = {
     submitEmail: '',
     ntfyTopic: 'akshat-nikita-7dec-q4n8v2m6k3',
-    storageKey: 'nikita-yesterday-v7',
+    storageKey: 'nikita-yesterday-v8',
     requestTimeoutMs: 8000,
     dodgesBeforeGiveUp: 7
   };
@@ -82,11 +82,13 @@
   ];
 
   const RATINGS = [
-    { id: 'easy', label: 'It was easy to be next to you' },
-    { id: 'honest', label: 'We can tell each other the truth, even the nervous parts' },
-    { id: 'text', label: 'I want you to text me like this is already something' },
-    { id: 'flowers', label: 'The flowers were a good idea' },
-    { id: 'evening', label: 'I want another evening' }
+    { id: 'safe', label: 'I felt safe with you' },
+    { id: 'agra', label: 'After I left for Agra, I kept thinking about you' },
+    { id: 'guard', label: 'I let my guard down with you' },
+    { id: 'night', label: 'I didn’t want this to be just one night' },
+    { id: 'life', label: 'I wanted to know about your life, not just the date' },
+    { id: 'yes', label: 'I was shy, but I still felt yes' },
+    { id: 'ordinary', label: 'I can see you on a normal day, not just a special one' }
   ];
 
   const PROMPTS = [
