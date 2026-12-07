@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,640;1,9..144,560&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle'%3E%E2%9D%84%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <canvas id="ice" aria-hidden="true"></canvas>
@@ -23,15 +23,26 @@
 
     <main>
       <section class="stage is-active" id="stage-land" data-stage="land">
-        <div class="fan" aria-hidden="true">
-          <img src="assets/images/date/orchids.jpg" alt="" />
-          <img src="assets/images/date/orange-skates.jpg" alt="" />
-          <img src="assets/images/date/christmas.jpg" alt="" />
+        <div class="scene" id="scene">
+          <img class="cafe-bg" src="assets/images/date/cafe.jpg" alt="" />
+          <div class="mini mini-him">
+            <div class="mini-head him-head" role="img" aria-label="Akshat"></div>
+            <div class="mini-body him-body"></div>
+          </div>
+          <div class="mini mini-her">
+            <div class="mini-head her-head" role="img" aria-label="Nikita"></div>
+            <div class="mini-body her-body"></div>
+          </div>
+          <div class="door" id="door"><span>Come in</span></div>
         </div>
         <p class="eyebrow">from me</p>
-        <h1>Nikita.</h1>
-        <p class="lede">I made this from yesterday, instead of a normal text. The flowers, the ice, the tree. Open it.</p>
-        <button type="button" class="btn btn-yes" id="land-btn">Open it</button>
+        <h1 id="land-title">Nikita.</h1>
+        <p class="lede" id="land-copy">I left the cafe door open. Come in. We’re already inside.</p>
+        <button type="button" class="btn btn-yes" id="land-btn">Open the door</button>
+        <div class="choice-row" id="land-choice" hidden>
+          <button type="button" class="btn btn-next" id="go-gallery">Open the gallery</button>
+          <button type="button" class="btn btn-yes" id="go-form">Open the form</button>
+        </div>
       </section>
 
       <section class="stage" id="stage-open" data-stage="open">
@@ -117,6 +128,6 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

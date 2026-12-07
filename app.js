@@ -586,7 +586,21 @@
   }
 
   function bind() {
-    $('land-btn').addEventListener('click', () => showStage('open'));
+    $('land-btn').addEventListener('click', () => {
+      const scene = $('scene');
+      scene.classList.add('is-open');
+      $('land-btn').hidden = true;
+      const wait = reduceMotion ? 0 : 900;
+      const arrive = reduceMotion ? 0 : 1700;
+      setTimeout(() => scene.classList.add('is-inside'), wait);
+      setTimeout(() => {
+        $('land-title').textContent = 'There we are.';
+        $('land-copy').textContent = 'The gallery is yesterday’s photos. The form is what I want to ask you.';
+        $('land-choice').hidden = false;
+      }, arrive);
+    });
+    $('go-gallery').addEventListener('click', () => showStage('memories'));
+    $('go-form').addEventListener('click', () => showStage('ask'));
     $('open-btn').addEventListener('click', () => showStage('ask'));
     yesBtn.addEventListener('click', () => acceptDate('yes'));
     noBtn.addEventListener('mouseenter', dodgeNo);
