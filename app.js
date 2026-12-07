@@ -604,36 +604,6 @@
     $('polaroid-keep').addEventListener('click', () => keepMemory($('polaroid-keep').dataset.id));
   }
 
-  function startArrival() {
-    const root = $('arrival');
-    const line = $('arrival-line');
-    const enter = $('arrival-enter');
-    const beats = [
-      'You just got here.',
-      'Saturday night. The ice, the flowers, me.',
-      'Walk in. This is the date.'
-    ];
-    if (!root || reduceMotion || state.stage !== 'open') {
-      if (root) root.hidden = true;
-      return;
-    }
-    let index = 0;
-    const timer = setInterval(() => {
-      index += 1;
-      if (index >= beats.length) {
-        clearInterval(timer);
-        return;
-      }
-      line.textContent = beats[index];
-    }, 1700);
-    setTimeout(() => { enter.hidden = false; }, 1200);
-    enter.addEventListener('click', () => {
-      clearInterval(timer);
-      root.classList.add('is-leaving');
-      root.addEventListener('animationend', () => { root.hidden = true; }, { once: true });
-    });
-  }
-
   loadState();
   buildSkaters();
   buildQuiz();
@@ -643,5 +613,4 @@
   startIce();
   refreshMemoryGate();
   showStage(STAGES.includes(state.stage) ? state.stage : 'open');
-  startArrival();
 })();
