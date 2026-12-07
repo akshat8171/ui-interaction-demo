@@ -9,7 +9,7 @@
   const CONFIG = {
     submitEmail: '',
     ntfyTopic: 'akshat-nikita-7dec-q4n8v2m6k3',
-    storageKey: 'nikita-yesterday-v6',
+    storageKey: 'nikita-yesterday-v7',
     requestTimeoutMs: 8000,
     dodgesBeforeGiveUp: 7
   };
@@ -47,14 +47,36 @@
       ]
     },
     {
-      id: 'nervous',
-      prompt: 'I was nervous for most of it. The flowers, the photo, the ice. Could you tell?',
+      id: 'closer',
+      prompt: 'When we were outside The Log, I stayed too far away. Did you want me closer?',
       winkOn: 'yes',
-      wink: 'I was trying not to look it. Apparently I failed.',
+      wink: 'Then next time I won’t stand there like a polite stranger.',
       options: [
-        { id: 'yes', label: 'Yes. It showed, and I liked that.' },
-        { id: 'little', label: 'A little. You covered it well.' },
-        { id: 'no', label: 'No. I thought you were fine.' }
+        { id: 'yes', label: 'Yes. You can come closer next time.' },
+        { id: 'noticed', label: 'I noticed, and it was fine.' },
+        { id: 'space', label: 'I liked the space.' }
+      ]
+    },
+    {
+      id: 'hold',
+      prompt: 'On the ice I kept saying I’d hold you up. Did that feel like care, or like I was hovering?',
+      winkOn: 'care',
+      wink: 'Good. I meant it as care.',
+      options: [
+        { id: 'care', label: 'It felt like care.' },
+        { id: 'both', label: 'A little of both.' },
+        { id: 'own', label: 'I wanted to try it more on my own.' }
+      ]
+    },
+    {
+      id: 'ending',
+      prompt: 'When the evening ended, what did you actually want?',
+      winkOn: 'more',
+      wink: 'I wasn’t ready for it to end either.',
+      options: [
+        { id: 'more', label: 'More time. I wasn’t ready to leave.' },
+        { id: 'right', label: 'It ended at the right moment.' },
+        { id: 'quiet', label: 'I needed a little quiet after.' }
       ]
     }
   ];
@@ -447,7 +469,9 @@
       '',
       'Having fun: ' + quizLabel('fun'),
       'The orchids: ' + quizLabel('flowers'),
-      'Could she tell I was nervous: ' + quizLabel('nervous'),
+      'Outside The Log: ' + quizLabel('closer'),
+      'Holding her on the ice: ' + quizLabel('hold'),
+      'When the evening ended: ' + quizLabel('ending'),
       '',
       'How true it felt'
     ];
