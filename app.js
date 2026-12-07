@@ -9,7 +9,7 @@
   const CONFIG = {
     submitEmail: '',
     ntfyTopic: 'akshat-nikita-7dec-q4n8v2m6k3',
-    storageKey: 'nikita-yesterday-v5',
+    storageKey: 'nikita-yesterday-v6',
     requestTimeoutMs: 8000,
     dodgesBeforeGiveUp: 7
   };
@@ -83,7 +83,7 @@
     'Okay. Even the button gave up.'
   ];
 
-  const STAGES = ['land', 'open', 'ask', 'memories', 'quiz', 'rate', 'letter', 'sent'];
+  const STAGES = ['open', 'ask', 'memories', 'quiz', 'rate', 'letter', 'sent'];
   const PROGRESS = { ask: '1 of 5', memories: '2 of 5', quiz: '3 of 5', rate: '4 of 5', letter: '5 of 5' };
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -586,21 +586,6 @@
   }
 
   function bind() {
-    $('land-btn').addEventListener('click', () => {
-      const scene = $('scene');
-      scene.classList.add('is-open');
-      $('land-btn').hidden = true;
-      const wait = reduceMotion ? 0 : 900;
-      const arrive = reduceMotion ? 0 : 1700;
-      setTimeout(() => scene.classList.add('is-inside'), wait);
-      setTimeout(() => {
-        $('land-title').textContent = 'There we are.';
-        $('land-copy').textContent = 'The gallery is yesterday’s photos. The form is what I want to ask you.';
-        $('land-choice').hidden = false;
-      }, arrive);
-    });
-    $('go-gallery').addEventListener('click', () => showStage('memories'));
-    $('go-form').addEventListener('click', () => showStage('ask'));
     $('open-btn').addEventListener('click', () => showStage('ask'));
     yesBtn.addEventListener('click', () => acceptDate('yes'));
     noBtn.addEventListener('mouseenter', dodgeNo);
@@ -624,6 +609,36 @@
     $('polaroid-keep').addEventListener('click', () => keepMemory($('polaroid-keep').dataset.id));
   }
 
+  function startArrival() {
+    const root = $('arrival');
+    const line = $('arrival-line');
+    const enter = $('arrival-enter');
+    const beats = [
+      'You just got here.',
+      'Saturday night. The ice, the flowers, me.',
+      'Walk in. This is the date.'
+    ];
+    if (!root || reduceMotion || state.stage !== 'open') {
+      if (root) root.hidden = true;
+      return;
+    }
+    let index = 0;
+    const timer = setInterval(() => {
+      index += 1;
+      if (index >= beats.length) {
+        clearInterval(timer);
+        return;
+      }
+      line.textContent = beats[index];
+    }, 1700);
+    setTimeout(() => { enter.hidden = false; }, 1200);
+    enter.addEventListener('click', () => {
+      clearInterval(timer);
+      root.classList.add('is-leaving');
+      root.addEventListener('animationend', () => { root.hidden = true; }, { once: true });
+    });
+  }
+
   loadState();
   buildSkaters();
   buildQuiz();
@@ -632,6 +647,7 @@
   bind();
   startIce();
   refreshMemoryGate();
-  const savedStage = STAGES.includes(state.stage) && state.stage !== 'land' ? state.stage : 'open';
-  showStage(savedStage === 'open' ? 'land' : savedStage);
+  const savedStage = STAGES.includes(state.stage) ? state.stage : 'open';
+  showStage(savedStage);
+  startArrival();
 })();
