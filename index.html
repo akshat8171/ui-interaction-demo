@@ -3,114 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Akshat ♥ Sanskrati</title>
-  <meta name="description" content="A little love note from Akshat to Sanskrati." />
-
+  <title>Nikita, yesterday</title>
+  <meta name="description" content="A short after-date note for Nikita, with the photos from yesterday." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='24' font-size='24' text-anchor='middle'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,640;1,9..144,560&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle'%3E%E2%9D%84%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+  <canvas id="ice" aria-hidden="true"></canvas>
+  <div class="petals" id="petals" aria-hidden="true"></div>
 
-  <div class="app" id="app">
-    <header class="brand" aria-hidden="false">
-      <span class="brand-name">Akshat</span>
-      <span class="brand-heart">♥</span>
-      <span class="brand-name">Sanskrati</span>
+  <div class="app">
+    <header class="top">
+      <p class="brand">Yesterday <span aria-hidden="true">·</span> Nikita</p>
+      <p class="progress" id="progress" aria-live="polite"></p>
     </header>
 
-    <main class="stage-container" id="stageContainer">
-
-      <!-- Stage: Intro -->
-      <section class="stage active" id="stage-intro" data-stage="intro" aria-live="polite">
-        <p class="eyebrow">a very important question</p>
-        <h1 class="question question-big">DO YOU HATE ME?</h1>
-        <div class="button-row">
-          <button type="button" class="btn btn-no" data-action="intro-no">No</button>
-          <button type="button" class="btn btn-yes" data-action="intro-yes">Yes</button>
-        </div>
-      </section>
-
-      <!-- Stage 1 -->
-      <section class="stage" id="stage-1" data-stage="1">
-        <figure class="stage-figure">
-          <img class="stage-image stage-photo" id="stage-image-1" src="assets/images/stage1.jpg" alt="Akshat and Sanskrati together on a night out" />
+    <main>
+      <section class="stage is-active" id="stage-open" data-stage="open">
+        <p class="eyebrow">6 December</p>
+        <h1>Nikita</h1>
+        <p class="lede">Orange skates, purple orchids, a teal bag on a bench, and a Christmas tree that was showing off. Yesterday left a few questions. They only work if you answer them.</p>
+        <figure class="hero-shot">
+          <img src="assets/images/date/rink-selfie.jpg" alt="Nikita and Akshat, close, at the ice rink" />
+          <figcaption>the rink, before anyone tried to be cool</figcaption>
         </figure>
-        <h2 class="question">Are you seriously don't love me?</h2>
-        <div class="button-row">
-          <button type="button" class="btn btn-no" data-action="stage-no">No</button>
-          <button type="button" class="btn btn-yes" data-action="stage-yes">Yes</button>
+        <button type="button" class="btn btn-yes" id="open-btn">Open yesterday</button>
+      </section>
+
+      <section class="stage" id="stage-ask" data-stage="ask">
+        <p class="eyebrow">the only question that matters first</p>
+        <h1>Based on yesterday, would you like to date Akshat?</h1>
+        <p class="lede">Yes stays where it is. The other answer has a personality problem.</p>
+        <div class="choice-row" id="choice-row">
+          <button type="button" class="btn btn-yes" id="yes-btn">Yes, I would</button>
+          <button type="button" class="btn btn-no" id="no-btn">No</button>
         </div>
+        <p class="taunt" id="taunt" aria-live="polite"></p>
       </section>
 
-      <!-- Stage 2 -->
-      <section class="stage" id="stage-2" data-stage="2">
-        <figure class="stage-figure">
-          <img class="stage-image stage-photo" id="stage-image-2" src="assets/images/stage2.jpg" alt="Akshat and Sanskrati smiling at lunch together" />
-        </figure>
-        <h2 class="question">Are you fuckkkkkkkngggg serious??</h2>
-        <div class="button-row">
-          <button type="button" class="btn btn-no" data-action="stage-no">No</button>
-          <button type="button" class="btn btn-yes" data-action="stage-yes">Yes</button>
+      <section class="stage" id="stage-memories" data-stage="memories">
+        <p class="eyebrow">check the evening</p>
+        <h1>Tap every photo that should stay.</h1>
+        <p class="lede">They skate until you stop one. Six moments. None of them are optional.</p>
+        <div class="rink" id="rink">
+          <div class="rink-oval" aria-hidden="true"></div>
         </div>
+        <p class="kept-count" id="kept-count">Kept 0 of 6</p>
+        <button type="button" class="btn btn-next" id="memories-next" disabled>Keep all 6 moments</button>
       </section>
 
-      <!-- Stage 3 -->
-      <section class="stage" id="stage-3" data-stage="3">
-        <figure class="stage-figure">
-          <img class="stage-image stage-photo" id="stage-image-3" src="assets/images/stage3.jpg" alt="Akshat and Sanskrati at a rooftop evening date" />
-        </figure>
-        <h2 class="question">Wait&hellip; you REALLY don't love me?</h2>
-        <div class="button-row">
-          <button type="button" class="btn btn-no" data-action="stage-no">No</button>
-          <button type="button" class="btn btn-yes" data-action="stage-yes">Yes</button>
-        </div>
+      <section class="stage" id="stage-quiz" data-stage="quiz">
+        <p class="eyebrow">a few things only yesterday knows</p>
+        <h1>Answer these. There is no failing, just taste.</h1>
+        <form id="quiz-form"></form>
+        <p class="wink" id="wink" aria-live="polite"></p>
+        <button type="button" class="btn btn-next" id="quiz-next" disabled>Answer all four</button>
       </section>
 
-      <!-- Stage 4 -->
-      <section class="stage" id="stage-4" data-stage="4">
-        <figure class="stage-figure">
-          <img class="stage-image stage-photo" id="stage-image-4" src="assets/images/stage4.jpg" alt="Sanskrati kissing Akshat on the cheek" />
-        </figure>
-        <h2 class="question">Sanskrati&hellip; say it ain't so 🥺</h2>
-        <div class="button-row">
-          <button type="button" class="btn btn-no" data-action="stage-no">No</button>
-          <button type="button" class="btn btn-yes" data-action="stage-yes">Yes</button>
-        </div>
+      <section class="stage" id="stage-rate" data-stage="rate">
+        <p class="eyebrow">love signs</p>
+        <h1>Tap a sign for each one.</h1>
+        <p class="lede">One heart is polite. Five is dangerous.</p>
+        <div id="rate-list"></div>
+        <p class="wink" id="rate-summary" aria-live="polite"></p>
+        <button type="button" class="btn btn-next" id="rate-next" disabled>Leave a sign on each</button>
       </section>
 
-      <!-- Final Stage -->
-      <section class="stage stage-final" id="stage-final" data-stage="final">
-        <p class="eyebrow eyebrow-final">last chance, I promise</p>
-        <h2 class="question">I'm asking one last time — if you don't love me, try saying <em>Yes</em>.</h2>
-        <div class="button-row final-row" id="finalButtonRow">
-          <button type="button" class="btn btn-no" data-action="final-no" id="finalNoBtn">No</button>
-          <button type="button" class="btn btn-yes btn-runaway" data-action="final-yes" id="finalYesBtn">Yes</button>
-        </div>
-        <p class="hint">psst&hellip; good luck catching that button 😏</p>
+      <section class="stage" id="stage-letter" data-stage="letter">
+        <p class="eyebrow">your turn</p>
+        <h1>Write something he has to answer.</h1>
+        <form id="letter-form"></form>
+        <button type="button" class="btn btn-yes" id="send-btn" disabled>Send this to Akshat</button>
+        <p class="fine-print" id="send-status" aria-live="polite"></p>
       </section>
 
-      <!-- Celebration -->
-      <section class="stage stage-celebration" id="stage-celebration" data-stage="celebration" aria-live="polite">
-        <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
-        <figure class="stage-figure celebration-figure">
-          <img class="stage-image stage-photo celebration-photo" src="assets/images/love-ending.jpg" alt="Akshat and Sanskrati — a soft kiss on the cheek" />
-        </figure>
-        <h1 class="celebration-title">I knew it&hellip; ♥</h1>
-        <p class="love-message">
-          Sanskrati, you mean everything to me. Thank you for being patient with my silly game — 
-          my heart just needed to hear you say it. I love you more than words can express, 
-          and I promise to make you smile every single day.
-        </p>
-        <p class="love-signature">Forever yours,<br />Akshat ♥</p>
+      <section class="stage" id="stage-sent" data-stage="sent">
+        <p class="eyebrow">sealed</p>
+        <h1 id="sent-title">He has it.</h1>
+        <div class="seal-card" id="seal-card"></div>
+        <button type="button" class="btn btn-next" id="retry-btn" hidden>Try sending again</button>
+        <button type="button" class="btn btn-ghost" id="copy-btn">Copy the letter</button>
+        <button type="button" class="btn btn-ghost" id="replay-btn">Start over</button>
       </section>
-
     </main>
   </div>
+
+  <dialog class="polaroid" id="polaroid">
+    <form method="dialog">
+      <figure>
+        <img id="polaroid-img" alt="" />
+        <figcaption id="polaroid-caption"></figcaption>
+      </figure>
+      <div class="dialog-actions">
+        <button type="submit" class="btn btn-ghost" value="close">Back to the ice</button>
+        <button type="button" class="btn btn-yes" id="polaroid-keep">Keep this moment</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="app.js"></script>
 </body>
