@@ -9,13 +9,13 @@
   const CONFIG = {
     submitEmail: '',
     ntfyTopic: 'akshat-nikita-7dec-q4n8v2m6k3',
-    storageKey: 'nikita-yesterday-v4',
+    storageKey: 'nikita-yesterday-v5',
     requestTimeoutMs: 8000,
     dodgesBeforeGiveUp: 7
   };
 
   const MEMORIES = [
-    { id: 'selfie', src: 'assets/images/date/rink-selfie.jpg', alt: 'Nikita and Akshat, close, at the ice rink', caption: 'This is the one I keep opening. You look happy, and I look like I can’t believe it.' },
+    { id: 'selfie', src: 'assets/images/date/rink-selfie.jpg', alt: 'Nikita and Akshat, close, at the ice rink', caption: 'This is the one I keep opening. We look happy, and I look like I can’t believe it.' },
     { id: 'nikita', src: 'assets/images/date/nikita-rink.jpg', alt: 'Nikita smiling beside the ice', caption: 'I took this because of your smile. I didn’t say that out loud.' },
     { id: 'skates', src: 'assets/images/date/orange-skates.jpg', alt: 'Nikita and Akshat on the ice in orange skates', caption: 'Your first time on the ice. You were scared and happy at the same time. I kept saying I’m here, I’ll hold you up. We fell a lot. I caught you when I could. We still skated a little, and that was enough for me.' },
     { id: 'orchids', src: 'assets/images/date/orchids.jpg', alt: 'Purple orchids and a teal bag on a black bench', caption: 'I took this right before I gave them to you. I wasn’t leaving them behind. I was nervous you’d think it was too much.' },
@@ -586,10 +586,7 @@
   }
 
   function bind() {
-    $('land-btn').addEventListener('click', () => {
-      sessionStorage.setItem(CONFIG.storageKey + '-landed', '1');
-      showStage('open');
-    });
+    $('land-btn').addEventListener('click', () => showStage('open'));
     $('open-btn').addEventListener('click', () => showStage('ask'));
     yesBtn.addEventListener('click', () => acceptDate('yes'));
     noBtn.addEventListener('mouseenter', dodgeNo);
@@ -608,7 +605,6 @@
     $('copy-btn').addEventListener('click', copyLetter);
     $('replay-btn').addEventListener('click', () => {
       sessionStorage.removeItem(CONFIG.storageKey);
-      sessionStorage.removeItem(CONFIG.storageKey + '-landed');
       window.location.reload();
     });
     $('polaroid-keep').addEventListener('click', () => keepMemory($('polaroid-keep').dataset.id));
@@ -623,6 +619,5 @@
   startIce();
   refreshMemoryGate();
   const savedStage = STAGES.includes(state.stage) && state.stage !== 'land' ? state.stage : 'open';
-  const seenLanding = sessionStorage.getItem(CONFIG.storageKey + '-landed') === '1';
-  showStage(savedStage === 'open' && !seenLanding ? 'land' : savedStage);
+  showStage(savedStage === 'open' ? 'land' : savedStage);
 })();
