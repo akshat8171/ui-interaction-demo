@@ -9,7 +9,7 @@
   const CONFIG = {
     submitEmail: '',
     ntfyTopic: 'akshat-nikita-7dec-q4n8v2m6k3',
-    storageKey: 'nikita-yesterday-v2',
+    storageKey: 'nikita-yesterday-v3',
     requestTimeoutMs: 8000,
     dodgesBeforeGiveUp: 7
   };
@@ -19,7 +19,7 @@
     { id: 'nikita', src: 'assets/images/date/nikita-rink.jpg', alt: 'Nikita smiling beside the ice', caption: 'I took this because of your smile. I didn’t say that out loud.' },
     { id: 'skates', src: 'assets/images/date/orange-skates.jpg', alt: 'Nikita and Akshat on the ice in orange skates', caption: 'Your first time on the ice. You were scared and happy at the same time. I kept saying I’m here, I’ll hold you up. We fell a lot. I caught you when I could. We still skated a little, and that was enough for me.' },
     { id: 'orchids', src: 'assets/images/date/orchids.jpg', alt: 'Purple orchids and a teal bag on a black bench', caption: 'I took this right before I gave them to you. I wasn’t leaving them behind. I was nervous you’d think it was too much.' },
-    { id: 'courtyard', src: 'assets/images/date/courtyard.jpg', alt: 'Nikita and Akshat by a spiral stone staircase', caption: 'Outside The Log, after the cafe. I asked you for a photo and had a whole plan to step in and put my hand on your waist. Then I got nervous and my courage clocked out. So I stood at a very respectful distance and smiled like that was the plan. It wasn’t.' },
+    { id: 'courtyard', src: 'assets/images/date/courtyard.jpg', alt: 'Nikita and Akshat by a spiral stone staircase', caption: 'Outside the cafe. I asked you for a photo and had a whole plan to step in and put my hand on your waist. Then I got nervous and my courage clocked out. So I stood at a very respectful distance and smiled like that was the plan. It wasn’t.' },
     { id: 'tree', src: 'assets/images/date/christmas.jpg', alt: 'Nikita and Akshat in front of a Christmas tree', caption: 'I love taking pictures, and this is not the first time. I want selfies like this for a long time. Be ready.' }
   ];
 
@@ -61,7 +61,7 @@
 
   const RATINGS = [
     { id: 'easy', label: 'It was easy to be next to you' },
-    { id: 'skate', label: 'I’d get on the ice with you again' },
+    { id: 'honest', label: 'We can tell each other the truth, even the nervous parts' },
     { id: 'text', label: 'I want you to text me like this is already something' },
     { id: 'flowers', label: 'The flowers were a good idea' },
     { id: 'evening', label: 'I want another evening' }
@@ -69,8 +69,8 @@
 
   const PROMPTS = [
     { id: 'ask', label: 'Ask me something you didn’t ask yesterday', required: true, placeholder: 'I’ll answer it. Properly.' },
-    { id: 'second', label: 'If I plan the next one, what do you actually want?', required: false, placeholder: 'Dinner, a walk, somewhere we can talk…' },
-    { id: 'unsaid', label: 'Something you noticed and didn’t say', required: false, placeholder: 'This one stays with me.' }
+    { id: 'second', label: 'If I plan the next one, what do you actually want?', required: true, placeholder: 'Dinner, a walk, somewhere we can talk…' },
+    { id: 'unsaid', label: 'Something you noticed and didn’t say', required: true, placeholder: 'I want this one too.' }
   ];
 
   const TAUNTS = [
@@ -190,11 +190,14 @@
   }
 
   function letterReady() {
-    return (state.letter.ask || '').trim().length > 0;
+    return PROMPTS.every((prompt) => (state.letter[prompt.id] || '').trim().length > 0);
   }
 
   function refreshLetterGate() {
-    $('send-btn').disabled = !letterReady() || state.sending;
+    const ready = letterReady();
+    const button = $('send-btn');
+    button.disabled = !ready || state.sending;
+    if (!state.sending) button.textContent = ready ? 'Send it to me' : 'Write me all three';
   }
 
   function moveNoButton() {
@@ -408,7 +411,7 @@
       const label = document.createElement('label');
       label.className = 'field';
       const title = document.createElement('span');
-      title.textContent = prompt.label + (prompt.required ? '' : ' (optional)');
+      title.textContent = prompt.label;
       const area = document.createElement('textarea');
       area.maxLength = 400;
       area.placeholder = prompt.placeholder;
@@ -601,6 +604,36 @@
     $('polaroid-keep').addEventListener('click', () => keepMemory($('polaroid-keep').dataset.id));
   }
 
+  function startArrival() {
+    const root = $('arrival');
+    const line = $('arrival-line');
+    const enter = $('arrival-enter');
+    const beats = [
+      'You just got here.',
+      'Saturday night. The ice, the flowers, me.',
+      'Walk in. This is the date.'
+    ];
+    if (!root || reduceMotion || state.stage !== 'open') {
+      if (root) root.hidden = true;
+      return;
+    }
+    let index = 0;
+    const timer = setInterval(() => {
+      index += 1;
+      if (index >= beats.length) {
+        clearInterval(timer);
+        return;
+      }
+      line.textContent = beats[index];
+    }, 1700);
+    setTimeout(() => { enter.hidden = false; }, 1200);
+    enter.addEventListener('click', () => {
+      clearInterval(timer);
+      root.classList.add('is-leaving');
+      root.addEventListener('animationend', () => { root.hidden = true; }, { once: true });
+    });
+  }
+
   loadState();
   buildSkaters();
   buildQuiz();
@@ -610,4 +643,5 @@
   startIce();
   refreshMemoryGate();
   showStage(STAGES.includes(state.stage) ? state.stage : 'open');
+  startArrival();
 })();
