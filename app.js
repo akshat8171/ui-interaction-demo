@@ -19,7 +19,7 @@
     { id: 'nikita', src: 'assets/images/date/nikita-rink.jpg', alt: 'Nikita smiling beside the ice', caption: 'I took this because of your smile. I didn’t say that out loud.' },
     { id: 'skates', src: 'assets/images/date/orange-skates.jpg', alt: 'Nikita and Akshat on the ice in orange skates', caption: 'Your first time on the ice. You were scared and happy at the same time. I kept saying I’m here, I’ll hold you up. We fell a lot. I caught you when I could. We still skated a little, and that was enough for me.' },
     { id: 'orchids', src: 'assets/images/date/orchids.jpg', alt: 'Purple orchids and a teal bag on a black bench', caption: 'I took this right before I gave them to you. I wasn’t leaving them behind. I was nervous you’d think it was too much.' },
-    { id: 'courtyard', src: 'assets/images/date/courtyard.jpg', alt: 'Nikita and Akshat by a spiral stone staircase', caption: 'This was outside The Log, after we’d been talking in the cafe. I asked you for a photo and hesitated before I came closer. Then I put my hand on your waist.' },
+    { id: 'courtyard', src: 'assets/images/date/courtyard.jpg', alt: 'Nikita and Akshat by a spiral stone staircase', caption: 'Outside The Log, after the cafe. I asked you for a photo and had a whole plan to step in and put my hand on your waist. Then I got nervous and my courage clocked out. So I stood at a very respectful distance and smiled like that was the plan. It wasn’t.' },
     { id: 'tree', src: 'assets/images/date/christmas.jpg', alt: 'Nikita and Akshat in front of a Christmas tree', caption: 'I love taking pictures, and this is not the first time. I want selfies like this for a long time. Be ready.' }
   ];
 
