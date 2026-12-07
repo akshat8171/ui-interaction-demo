@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Nikita, yesterday</title>
-  <meta name="description" content="A short after-date note for Nikita, with the photos from yesterday." />
+  <title>For Nikita, from Akshat</title>
+  <meta name="description" content="A note from Akshat to Nikita, after yesterday." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,640;1,9..144,560&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet" />
@@ -17,72 +17,73 @@
 
   <div class="app">
     <header class="top">
-      <p class="brand">Yesterday <span aria-hidden="true">·</span> Nikita</p>
+      <p class="brand">Akshat <span aria-hidden="true">·</span> for Nikita</p>
       <p class="progress" id="progress" aria-live="polite"></p>
     </header>
 
     <main>
       <section class="stage is-active" id="stage-open" data-stage="open">
-        <p class="eyebrow">6 December</p>
-        <h1>Nikita</h1>
-        <p class="lede">Orange skates, purple orchids, a teal bag on a bench, and a Christmas tree that was showing off. Yesterday left a few questions. They only work if you answer them.</p>
+        <p class="eyebrow">last night</p>
+        <h1>Hey Nikita.</h1>
+        <p class="lede">I kept replaying yesterday, so I made you this instead of a normal text. It’s me. The skates, the orchids, the tree. Read it when you’re ready.</p>
         <figure class="hero-shot">
           <img src="assets/images/date/rink-selfie.jpg" alt="Nikita and Akshat, close, at the ice rink" />
-          <figcaption>the rink, before anyone tried to be cool</figcaption>
+          <figcaption>I like this one. You look happy.</figcaption>
         </figure>
-        <button type="button" class="btn btn-yes" id="open-btn">Open yesterday</button>
+        <button type="button" class="btn btn-yes" id="open-btn">Okay, I’m reading</button>
       </section>
 
       <section class="stage" id="stage-ask" data-stage="ask">
-        <p class="eyebrow">the only question that matters first</p>
-        <h1>Based on yesterday, would you like to date Akshat?</h1>
-        <p class="lede">Yes stays where it is. The other answer has a personality problem.</p>
+        <p class="eyebrow">I have to ask</p>
+        <h1>Would you like to date me?</h1>
+        <p class="lede">I already know what I want. The yes stays where I put it. I taught the no to run, because I’m not ready to hear it.</p>
         <div class="choice-row" id="choice-row">
-          <button type="button" class="btn btn-yes" id="yes-btn">Yes, I would</button>
-          <button type="button" class="btn btn-no" id="no-btn">No</button>
+          <button type="button" class="btn btn-yes" id="yes-btn">Yes. I want to.</button>
+          <button type="button" class="btn btn-no" id="no-btn">Not really</button>
         </div>
         <p class="taunt" id="taunt" aria-live="polite"></p>
       </section>
 
       <section class="stage" id="stage-memories" data-stage="memories">
-        <p class="eyebrow">check the evening</p>
-        <h1>Tap every photo that should stay.</h1>
-        <p class="lede">They skate until you stop one. Six moments. None of them are optional.</p>
+        <p class="eyebrow">from my camera roll</p>
+        <h1>These are the ones I kept.</h1>
+        <p class="lede">They’re skating because we did. Tap each one. I want to know you saw them.</p>
         <div class="rink" id="rink">
           <div class="rink-oval" aria-hidden="true"></div>
         </div>
-        <p class="kept-count" id="kept-count">Kept 0 of 6</p>
-        <button type="button" class="btn btn-next" id="memories-next" disabled>Keep all 6 moments</button>
+        <p class="kept-count" id="kept-count">You kept 0 of 6</p>
+        <button type="button" class="btn btn-next" id="memories-next" disabled>Look through all six</button>
       </section>
 
       <section class="stage" id="stage-quiz" data-stage="quiz">
-        <p class="eyebrow">a few things only yesterday knows</p>
-        <h1>Answer these. There is no failing, just taste.</h1>
+        <p class="eyebrow">what I actually want to know</p>
+        <h1>Don’t recap the night. Just tell me the truth.</h1>
         <form id="quiz-form"></form>
         <p class="wink" id="wink" aria-live="polite"></p>
-        <button type="button" class="btn btn-next" id="quiz-next" disabled>Answer all four</button>
+        <button type="button" class="btn btn-next" id="quiz-next" disabled>Answer me first</button>
       </section>
 
       <section class="stage" id="stage-rate" data-stage="rate">
-        <p class="eyebrow">love signs</p>
-        <h1>Tap a sign for each one.</h1>
-        <p class="lede">One heart is polite. Five is dangerous.</p>
+        <p class="eyebrow">be honest with me</p>
+        <h1>How true did this feel?</h1>
+        <p class="lede">One heart means a little. Five means don’t play it cool. I’m asking because I want another evening, not a score.</p>
         <div id="rate-list"></div>
         <p class="wink" id="rate-summary" aria-live="polite"></p>
-        <button type="button" class="btn btn-next" id="rate-next" disabled>Leave a sign on each</button>
+        <button type="button" class="btn btn-next" id="rate-next" disabled>Tell me on all five</button>
       </section>
 
       <section class="stage" id="stage-letter" data-stage="letter">
         <p class="eyebrow">your turn</p>
-        <h1>Write something he has to answer.</h1>
+        <h1>Ask me something.</h1>
+        <p class="lede">Yesterday I did most of the talking with flowers and bad skating. This part is yours.</p>
         <form id="letter-form"></form>
-        <button type="button" class="btn btn-yes" id="send-btn" disabled>Send this to Akshat</button>
+        <button type="button" class="btn btn-yes" id="send-btn" disabled>Send it to me</button>
         <p class="fine-print" id="send-status" aria-live="polite"></p>
       </section>
 
       <section class="stage" id="stage-sent" data-stage="sent">
-        <p class="eyebrow">sealed</p>
-        <h1 id="sent-title">He has it.</h1>
+        <p class="eyebrow">I got it</p>
+        <h1 id="sent-title">I have it.</h1>
         <div class="seal-card" id="seal-card"></div>
         <button type="button" class="btn btn-next" id="retry-btn" hidden>Try sending again</button>
         <button type="button" class="btn btn-ghost" id="copy-btn">Copy the letter</button>
@@ -98,8 +99,8 @@
         <figcaption id="polaroid-caption"></figcaption>
       </figure>
       <div class="dialog-actions">
-        <button type="submit" class="btn btn-ghost" value="close">Back to the ice</button>
-        <button type="button" class="btn btn-yes" id="polaroid-keep">Keep this moment</button>
+        <button type="submit" class="btn btn-ghost" value="close">Not this one</button>
+        <button type="button" class="btn btn-yes" id="polaroid-keep">Keep this one</button>
       </div>
     </form>
   </dialog>

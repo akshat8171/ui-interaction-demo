@@ -9,87 +9,78 @@
   const CONFIG = {
     submitEmail: '',
     ntfyTopic: 'akshat-nikita-7dec-q4n8v2m6k3',
-    storageKey: 'nikita-yesterday-v1',
+    storageKey: 'nikita-yesterday-v2',
     requestTimeoutMs: 8000,
     dodgesBeforeGiveUp: 7
   };
 
   const MEMORIES = [
-    { id: 'selfie', src: 'assets/images/date/rink-selfie.jpg', alt: 'Nikita and Akshat, close, at the ice rink', caption: 'The proof you were both actually there.' },
-    { id: 'nikita', src: 'assets/images/date/nikita-rink.jpg', alt: 'Nikita smiling beside the ice', caption: 'This smile did damage.' },
-    { id: 'skates', src: 'assets/images/date/orange-skates.jpg', alt: 'Nikita and Akshat on the ice in orange skates', caption: 'Orange skates. No notes.' },
-    { id: 'orchids', src: 'assets/images/date/orchids.jpg', alt: 'Purple orchids and a teal bag on a black bench', caption: 'Left on the bench like it was casual.' },
-    { id: 'courtyard', src: 'assets/images/date/courtyard.jpg', alt: 'Nikita and Akshat by a spiral stone staircase', caption: 'The staircase figured it out first.' },
-    { id: 'tree', src: 'assets/images/date/christmas.jpg', alt: 'Nikita and Akshat in front of a Christmas tree', caption: 'The tree was tall. The company was the point.' }
+    { id: 'selfie', src: 'assets/images/date/rink-selfie.jpg', alt: 'Nikita and Akshat, close, at the ice rink', caption: 'This is the one I keep opening. You look happy, and I look like I can’t believe it.' },
+    { id: 'nikita', src: 'assets/images/date/nikita-rink.jpg', alt: 'Nikita smiling beside the ice', caption: 'I took this because of your smile. I didn’t say that out loud.' },
+    { id: 'skates', src: 'assets/images/date/orange-skates.jpg', alt: 'Nikita and Akshat on the ice in orange skates', caption: 'Orange skates, both of us pretending we knew what we were doing. I liked standing next to you anyway.' },
+    { id: 'orchids', src: 'assets/images/date/orchids.jpg', alt: 'Purple orchids and a teal bag on a black bench', caption: 'I left these like it was casual. It wasn’t. I was nervous you’d think it was too much.' },
+    { id: 'courtyard', src: 'assets/images/date/courtyard.jpg', alt: 'Nikita and Akshat by a spiral stone staircase', caption: 'I remember this quieter than the rink. I could actually look at you.' },
+    { id: 'tree', src: 'assets/images/date/christmas.jpg', alt: 'Nikita and Akshat in front of a Christmas tree', caption: 'The tree was doing a lot. I was mostly glad you were still there.' }
   ];
 
   const QUIZ = [
     {
-      id: 'skates',
-      prompt: 'The skates were which color?',
-      winkOn: 'orange',
-      wink: 'Correct. They were loud.',
+      id: 'fun',
+      prompt: 'Be honest with me. Were you actually having a good time, or were you being kind?',
+      winkOn: 'fun',
+      wink: 'Good. I was scared I was imagining it.',
       options: [
-        { id: 'black', label: 'Sensible black' },
-        { id: 'orange', label: 'Orange. Unfortunately iconic.' },
-        { id: 'you', label: 'I was looking at you, not the skates.' }
+        { id: 'fun', label: 'I was having a good time. Relax.' },
+        { id: 'nervous', label: 'I was nervous, and I still liked it.' },
+        { id: 'polite', label: 'I was being polite. You should know.' }
       ]
     },
     {
       id: 'flowers',
-      prompt: 'The flowers on the bench were…',
-      winkOn: 'orchids',
-      wink: 'You noticed. That was the whole move.',
+      prompt: 'I brought orchids and tried to act casual. Was that too much for a first evening?',
+      winkOn: 'right',
+      wink: 'Then I’m glad I didn’t talk myself out of them.',
       options: [
-        { id: 'roses', label: 'Roses, the classic panic choice' },
-        { id: 'orchids', label: 'Purple orchids' },
-        { id: 'bag', label: 'I was busy with the teal bag' }
+        { id: 'right', label: 'They landed. I liked them.' },
+        { id: 'much', label: 'A little much, and I still liked them.' },
+        { id: 'next', label: 'Next time just show up. The flowers can come too.' }
       ]
     },
     {
-      id: 'tree',
-      prompt: 'The Christmas tree was…',
+      id: 'again',
+      prompt: 'I want to date you. Not a bigger night. Just me, again. Are you in?',
+      winkOn: 'in',
+      wink: 'Then I’ll stop pretending yesterday was casual.',
       options: [
-        { id: 'background', label: 'Background decor' },
-        { id: 'main', label: 'The main character, unfortunately' },
-        { id: 'company', label: 'Less interesting than the person with the backpack' }
-      ]
-    },
-    {
-      id: 'him',
-      prompt: 'Yesterday, Akshat was…',
-      options: [
-        { id: 'trying', label: 'Trying very hard, and it worked' },
-        { id: 'easy', label: 'Already easy to be around' },
-        { id: 'nervous', label: 'A little nervous. I liked that.' },
-        { id: 'all', label: 'All of the above. Don’t make me pick.' }
+        { id: 'in', label: 'I’m in. Plan it.' },
+        { id: 'mine', label: 'I’m in, but I want to pick the next one.' },
+        { id: 'after', label: 'Ask me again after I write to you.' }
       ]
     }
   ];
 
   const RATINGS = [
-    { id: 'ice', sign: '❄️', label: 'The ice' },
-    { id: 'orchids', sign: '🌸', label: 'The orchids' },
-    { id: 'laugh', sign: '😄', label: 'The laughing' },
-    { id: 'lights', sign: '🎄', label: 'The mall lights' },
-    { id: 'again', sign: '💜', label: 'A second date' }
+    { id: 'easy', label: 'It was easy to be next to you' },
+    { id: 'skate', label: 'I’d get on the ice with you again' },
+    { id: 'text', label: 'I want you to text me like this is already something' },
+    { id: 'flowers', label: 'The flowers were a good idea' },
+    { id: 'evening', label: 'I want another evening' }
   ];
 
   const PROMPTS = [
-    { id: 'ask', label: 'A question for Akshat', required: true, placeholder: 'Ask him anything. He already survived the ice.' },
-    { id: 'askAgain', label: 'A less polite follow-up', required: false, placeholder: 'Optional. The version you almost didn’t type.' },
-    { id: 'second', label: 'What the second date should include', required: false, placeholder: 'Food, a walk, worse skating…' },
-    { id: 'unsaid', label: 'Something you noticed and didn’t say', required: false, placeholder: 'Optional. This one is just for him.' }
+    { id: 'ask', label: 'Ask me something you didn’t ask yesterday', required: true, placeholder: 'I’ll answer it. Properly.' },
+    { id: 'second', label: 'If I plan the next one, what do you actually want?', required: false, placeholder: 'Dinner, a walk, somewhere we can talk…' },
+    { id: 'unsaid', label: 'Something you noticed and didn’t say', required: false, placeholder: 'This one stays with me.' }
   ];
 
   const TAUNTS = [
-    'Nice try.',
-    'The ice already voted.',
-    'That button has plans.',
-    'He saw that reach.',
+    'I saw that.',
+    'Come on.',
+    'That button is on my side.',
     'You can stop chasing it.',
-    'Yesterday answered this.',
-    'Fine. It gives up. So should the no.'
+    'Yesterday already felt like a yes to me.',
+    'I’m not letting that one sit still.',
+    'Okay. Even the button gave up.'
   ];
 
   const STAGES = ['open', 'ask', 'memories', 'quiz', 'rate', 'letter', 'sent'];
@@ -160,11 +151,11 @@
 
   function refreshMemoryGate() {
     const count = keptCount();
-    $('kept-count').textContent = 'Kept ' + count + ' of ' + MEMORIES.length;
+    $('kept-count').textContent = 'You kept ' + count + ' of ' + MEMORIES.length;
     const ready = count === MEMORIES.length;
     const next = $('memories-next');
     next.disabled = !ready;
-    next.textContent = ready ? 'These stayed with me' : 'Keep all 6 moments';
+    next.textContent = ready ? 'I want you to keep these' : 'Look through all six';
   }
 
   function quizReady() {
@@ -175,7 +166,7 @@
     const next = $('quiz-next');
     const ready = quizReady();
     next.disabled = !ready;
-    next.textContent = ready ? 'Lock these in' : 'Answer all four';
+    next.textContent = ready ? 'That’s what I needed' : 'Answer me first';
   }
 
   function ratingsReady() {
@@ -192,9 +183,9 @@
     const next = $('rate-next');
     const ready = ratingsReady();
     next.disabled = !ready;
-    next.textContent = ready ? 'He can take it' : 'Leave a sign on each';
+    next.textContent = ready ? 'Okay. I can hear that.' : 'Tell me on all five';
     $('rate-summary').textContent = ready
-      ? (averageRating() >= 4 ? 'That’s a lot of signs.' : 'Noted. Carefully.')
+      ? (averageRating() >= 4 ? 'Okay. I’m smiling at my phone.' : 'I’ll take the honest version.')
       : '';
   }
 
@@ -250,7 +241,7 @@
     growYes();
     $('taunt').textContent = TAUNTS[Math.min(state.dodges, TAUNTS.length) - 1];
     if (state.dodges >= CONFIG.dodgesBeforeGiveUp) {
-      noBtn.textContent = 'Fine. It’s a yes.';
+      noBtn.textContent = 'Okay. Fine. Yes.';
       $('taunt').textContent = TAUNTS[TAUNTS.length - 1];
     }
     saveState();
@@ -272,7 +263,7 @@
     $('polaroid-img').src = memory.src;
     $('polaroid-img').alt = memory.alt;
     $('polaroid-caption').textContent = memory.caption;
-    $('polaroid-keep').textContent = state.kept[id] ? 'Kept' : 'Keep this moment';
+    $('polaroid-keep').textContent = state.kept[id] ? 'Kept' : 'Keep this one';
     $('polaroid-keep').dataset.id = id;
     if (typeof polaroid.showModal === 'function') polaroid.showModal();
     else polaroid.setAttribute('open', '');
@@ -385,7 +376,7 @@
       row.className = 'rate-row';
       row.dataset.rating = item.id;
       const label = document.createElement('p');
-      label.textContent = item.sign + '  ' + item.label;
+      label.textContent = item.label;
       const signs = document.createElement('div');
       signs.className = 'signs';
       signs.setAttribute('role', 'group');
@@ -442,21 +433,20 @@
 
   function formatLetter() {
     const lines = [
-      'Nikita → Akshat',
-      'Would date: ' + (state.wantsToDate || 'unset'),
-      'Times the no button fled: ' + state.dodges,
+      'Nikita, to me',
+      'Would date me: ' + (state.wantsToDate || 'unset'),
+      'Times she chased the no: ' + state.dodges,
       '',
-      'Skates: ' + quizLabel('skates'),
-      'Flowers: ' + quizLabel('flowers'),
-      'Tree: ' + quizLabel('tree'),
-      'Akshat was: ' + quizLabel('him'),
+      'Having fun: ' + quizLabel('fun'),
+      'The orchids: ' + quizLabel('flowers'),
+      'Date me again: ' + quizLabel('again'),
       '',
-      'Love signs'
+      'How true it felt'
     ];
     RATINGS.forEach((item) => {
       lines.push(item.label + ': ' + (state.ratings[item.id] || 0) + '/5');
     });
-    lines.push('', 'Questions for you');
+    lines.push('', 'What she wrote to me');
     PROMPTS.forEach((prompt) => {
       const value = (state.letter[prompt.id] || '').trim();
       if (value) lines.push(prompt.label + ': ' + value);
@@ -508,7 +498,7 @@
     const card = $('seal-card');
     card.replaceChildren();
     const title = document.createElement('h2');
-    title.textContent = state.wantsToDate === 'yes' ? 'Yes, she would.' : 'She caught the no.';
+    title.textContent = state.wantsToDate === 'yes' ? 'You said yes.' : 'You said no. I still read this.';
     card.append(title);
     PROMPTS.forEach((prompt) => {
       const value = (state.letter[prompt.id] || '').trim();
@@ -517,7 +507,7 @@
       paragraph.textContent = value;
       card.append(paragraph);
     });
-    $('sent-title').textContent = state.delivered ? 'He has it.' : 'It stayed on this phone.';
+    $('sent-title').textContent = state.delivered ? 'I have it.' : 'It didn’t reach me. Try again?';
     $('retry-btn').hidden = state.delivered;
     if (state.delivered) burstPetals();
   }
@@ -573,7 +563,7 @@
       for (let i = 1; i < marks.length; i += 1) {
         const mark = marks[i];
         mark.life *= 0.985;
-        context.strokeStyle = 'rgba(255,255,255,' + (mark.life * 0.7) + ')';
+        context.strokeStyle = 'rgba(255, 236, 220,' + (mark.life * 0.85) + ')';
         context.lineWidth = 2.2;
         context.lineCap = 'round';
         context.beginPath();

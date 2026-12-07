@@ -6,10 +6,10 @@ A one-page surprise from the 6 December date. Plain HTML, CSS, and JS. No build 
 
 ## What she does
 
-1. Opens yesterday.
-2. Answers “would you like to date Akshat?” The no button runs. Yes stays, and grows a little each time no flees. After 7 dodges, no gives up.
-3. Taps the six photos while they skate an ice oval, and keeps each one.
-4. Answers four questions, taps love signs, then writes questions for Akshat.
+1. Reads a note from Akshat.
+2. Answers “would you like to date me?” The no button runs. Yes stays. After 7 dodges, no gives up.
+3. Taps the six photos while they skate, and keeps each one.
+4. Answers whether she had fun, what she thought of the orchids, and if she wants another evening. Then she marks how true a few feelings were, and writes him something.
 5. Sends. Orchid petals fall if the send lands.
 
 ## Where the answers go
