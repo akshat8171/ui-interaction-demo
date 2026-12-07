@@ -9,7 +9,7 @@
   const CONFIG = {
     submitEmail: '',
     ntfyTopic: 'akshat-nikita-7dec-q4n8v2m6k3',
-    storageKey: 'nikita-yesterday-v3',
+    storageKey: 'nikita-yesterday-v4',
     requestTimeoutMs: 8000,
     dodgesBeforeGiveUp: 7
   };
@@ -47,14 +47,14 @@
       ]
     },
     {
-      id: 'again',
-      prompt: 'I want to date you. Not a bigger night. Just me, again. Are you in?',
-      winkOn: 'in',
-      wink: 'Then I’ll stop pretending yesterday was casual.',
+      id: 'nervous',
+      prompt: 'I was nervous for most of it. The flowers, the photo, the ice. Could you tell?',
+      winkOn: 'yes',
+      wink: 'I was trying not to look it. Apparently I failed.',
       options: [
-        { id: 'in', label: 'I’m in. Plan it.' },
-        { id: 'mine', label: 'I’m in, but I want to pick the next one.' },
-        { id: 'after', label: 'Ask me again after I write to you.' }
+        { id: 'yes', label: 'Yes. It showed, and I liked that.' },
+        { id: 'little', label: 'A little. You covered it well.' },
+        { id: 'no', label: 'No. I thought you were fine.' }
       ]
     }
   ];
@@ -442,7 +442,7 @@
       '',
       'Having fun: ' + quizLabel('fun'),
       'The orchids: ' + quizLabel('flowers'),
-      'Date me again: ' + quizLabel('again'),
+      'Could she tell I was nervous: ' + quizLabel('nervous'),
       '',
       'How true it felt'
     ];
