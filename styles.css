@@ -60,6 +60,37 @@ body {
   to { transform: translateY(115vh) rotate(280deg); opacity: 0.15; }
 }
 
+.fan {
+  position: relative;
+  height: 150px;
+  margin: 0.2rem 0 0.4rem;
+}
+
+.fan img {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 92px;
+  height: 120px;
+  margin-left: -46px;
+  object-fit: cover;
+  border: 3px solid #fff;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  animation: settle 0.7s ease both;
+}
+
+.fan img:nth-child(1) { transform: translateX(-62px) rotate(-9deg); }
+.fan img:nth-child(2) { transform: translateY(8px) rotate(1deg); z-index: 1; animation-delay: 0.12s; }
+.fan img:nth-child(3) { transform: translateX(62px) rotate(8deg); animation-delay: 0.24s; }
+
+@keyframes settle {
+  from { opacity: 0; translate: 0 -28px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+#stage-land h1 { font-size: clamp(2.6rem, 9vw, 3.8rem); }
+
 .app {
   position: relative;
   z-index: 1;
@@ -390,4 +421,5 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .hero-shot { transform: none; }
   .petal { animation: none; display: none; }
+  .fan img { animation: none; }
 }

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,640;1,9..144,560&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle'%3E%E2%9D%84%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <canvas id="ice" aria-hidden="true"></canvas>
@@ -22,7 +22,19 @@
     </header>
 
     <main>
-      <section class="stage is-active" id="stage-open" data-stage="open">
+      <section class="stage is-active" id="stage-land" data-stage="land">
+        <div class="fan" aria-hidden="true">
+          <img src="assets/images/date/orchids.jpg" alt="" />
+          <img src="assets/images/date/orange-skates.jpg" alt="" />
+          <img src="assets/images/date/christmas.jpg" alt="" />
+        </div>
+        <p class="eyebrow">from me</p>
+        <h1>Nikita.</h1>
+        <p class="lede">I made this from yesterday, instead of a normal text. The flowers, the ice, the tree. Open it.</p>
+        <button type="button" class="btn btn-yes" id="land-btn">Open it</button>
+      </section>
+
+      <section class="stage" id="stage-open" data-stage="open">
         <p class="eyebrow">last night</p>
         <h1>Hey Nikita.</h1>
         <p class="lede">I kept replaying yesterday, so I made you this instead of a normal text. It’s me. The skates, the orchids, the tree. Read it when you’re ready.</p>
@@ -105,6 +117,6 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

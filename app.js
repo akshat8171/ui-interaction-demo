@@ -83,7 +83,7 @@
     'Okay. Even the button gave up.'
   ];
 
-  const STAGES = ['open', 'ask', 'memories', 'quiz', 'rate', 'letter', 'sent'];
+  const STAGES = ['land', 'open', 'ask', 'memories', 'quiz', 'rate', 'letter', 'sent'];
   const PROGRESS = { ask: '1 of 5', memories: '2 of 5', quiz: '3 of 5', rate: '4 of 5', letter: '5 of 5' };
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -586,6 +586,10 @@
   }
 
   function bind() {
+    $('land-btn').addEventListener('click', () => {
+      sessionStorage.setItem(CONFIG.storageKey + '-landed', '1');
+      showStage('open');
+    });
     $('open-btn').addEventListener('click', () => showStage('ask'));
     yesBtn.addEventListener('click', () => acceptDate('yes'));
     noBtn.addEventListener('mouseenter', dodgeNo);
@@ -604,6 +608,7 @@
     $('copy-btn').addEventListener('click', copyLetter);
     $('replay-btn').addEventListener('click', () => {
       sessionStorage.removeItem(CONFIG.storageKey);
+      sessionStorage.removeItem(CONFIG.storageKey + '-landed');
       window.location.reload();
     });
     $('polaroid-keep').addEventListener('click', () => keepMemory($('polaroid-keep').dataset.id));
@@ -617,5 +622,7 @@
   bind();
   startIce();
   refreshMemoryGate();
-  showStage(STAGES.includes(state.stage) ? state.stage : 'open');
+  const savedStage = STAGES.includes(state.stage) && state.stage !== 'land' ? state.stage : 'open';
+  const seenLanding = sessionStorage.getItem(CONFIG.storageKey + '-landed') === '1';
+  showStage(savedStage === 'open' && !seenLanding ? 'land' : savedStage);
 })();
