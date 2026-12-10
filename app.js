@@ -633,6 +633,18 @@
       window.location.reload();
     });
     $('polaroid-keep').addEventListener('click', () => keepMemory($('polaroid-keep').dataset.id));
+    const answerTab = $('answer-tab');
+    const answerSheet = $('answer-sheet');
+    const setAnswerOpen = (open) => {
+      answerSheet.hidden = !open;
+      answerTab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    answerTab.addEventListener('click', () => setAnswerOpen(answerSheet.hidden));
+    if (window.location.hash === '#answers') setAnswerOpen(true);
+    $('answer-close').addEventListener('click', () => setAnswerOpen(false));
+    answerSheet.addEventListener('click', (event) => {
+      if (event.target === answerSheet) setAnswerOpen(false);
+    });
   }
 
   function startArrival() {

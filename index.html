@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,640;1,9..144,560&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='24' font-size='22' text-anchor='middle'%3E%E2%9D%84%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <div class="arrival" id="arrival">
@@ -20,6 +20,34 @@
       <button type="button" class="btn btn-yes" id="arrival-enter" hidden>Come in</button>
     </div>
   </div>
+  <button type="button" class="answer-tab" id="answer-tab" aria-expanded="false" aria-controls="answer-sheet">See Nikita’s answer</button>
+  <aside class="answer-sheet" id="answer-sheet" hidden>
+    <div class="answer-sheet-card">
+      <p class="eyebrow">9 December, 10:50 PM</p>
+      <h2>Nikita’s answer</h2>
+      <p class="answer-line"><span>Would date me</span> Yes</p>
+      <p class="answer-line"><span>Times she chased the no</span> 0</p>
+      <h3>What she picked</h3>
+      <p class="answer-line"><span>Having fun</span> I was having a good time. Relax.</p>
+      <p class="answer-line"><span>The orchids</span> They landed. I liked them.</p>
+      <p class="answer-line"><span>Outside The Log</span> Yes. You can come closer next time.</p>
+      <p class="answer-line"><span>Holding her on the ice</span> It felt like care.</p>
+      <p class="answer-line"><span>When the evening ended</span> More time. I wasn’t ready to leave.</p>
+      <h3>How true it felt</h3>
+      <p class="answer-line"><span>I felt safe with you</span> 5/5</p>
+      <p class="answer-line"><span>After I left for Agra, I kept thinking about you</span> 5/5</p>
+      <p class="answer-line"><span>I let my guard down with you</span> 5/5</p>
+      <p class="answer-line"><span>I didn’t want this to be just one night</span> 5/5</p>
+      <p class="answer-line"><span>I wanted to know about your life, not just the date</span> 5/5</p>
+      <p class="answer-line"><span>I was shy, but I still felt yes</span> 4/5</p>
+      <p class="answer-line"><span>I can see you on a normal day, not just a special one</span> 1/5</p>
+      <h3>What she wrote</h3>
+      <p class="answer-line"><span>Ask me something you didn’t ask yesterday</span> I told you</p>
+      <p class="answer-line"><span>If I plan the next one, what do you actually want?</span> Surprise me</p>
+      <p class="answer-line"><span>Something you noticed and didn’t say</span> You are cute and super caring, and bohot zyada dramatic 😂</p>
+      <button type="button" class="btn btn-ghost" id="answer-close">Close</button>
+    </div>
+  </aside>
   <canvas id="ice" aria-hidden="true"></canvas>
   <div class="petals" id="petals" aria-hidden="true"></div>
 
@@ -113,6 +141,6 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
